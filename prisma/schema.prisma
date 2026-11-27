@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InquiryStatus {
+  NEW
+  REVIEWING
+  DISCOVERY_SCHEDULED
+  PROPOSAL_SENT
+  ARCHIVED
+}
+
+model CaseStudy {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  clientSector String
+  category     String
+  timeline     String
+  role         String
+  summary      String
+  challenge    String
+  architecture String
+  deliverables String[]
+  techStack    String[]
+  metrics      Json
+  featured     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ProjectInquiry {
+  id             String        @id @default(cuid())
+  fullName       String
+  workEmail      String
+  organization   String
+  engagementType String
+  budgetRange    String
+  timeline       String
+  projectBrief   String
+  requiresNda    Boolean       @default(false)
+  status         InquiryStatus @default(NEW)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
