@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior: none;
 }
 
 body {
@@ -33,6 +34,7 @@ body {
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
 }
 
 ::selection {
@@ -78,6 +80,36 @@ h4 {
   height: 1px;
   width: 100%;
   background: #dde3ee;
+}
+
+/* ---------- Copy protection (public pages only) ---------- */
+
+.copy-protect,
+.copy-protect * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.copy-protect input,
+.copy-protect textarea,
+.copy-protect select,
+.copy-protect [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.copy-protect img,
+.copy-protect svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+@media print {
+  .copy-protect body,
+  body.copy-protect {
+    display: none;
+  }
 }
 
 /* ---------- Motion and 3D helpers ---------- */

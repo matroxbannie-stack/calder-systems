@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CopyGuard from "@/components/CopyGuard";
 import { siteConfig } from "@/config/site";
 
 const inter = Inter({
@@ -46,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+        <CopyGuard />
         <Navbar />
         <main>{children}</main>
         <Footer />
