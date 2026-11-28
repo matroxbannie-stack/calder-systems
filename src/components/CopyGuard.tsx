@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 
 function isEditable(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -14,17 +13,8 @@ function isEditable(target: EventTarget | null): boolean {
 }
 
 export default function CopyGuard() {
-  const pathname = usePathname();
-
   useEffect(() => {
     const body = document.body;
-
-    // The CEO Console must stay fully usable (copy ref, copy email, etc.)
-    if (pathname.startsWith("/admin")) {
-      body.classList.remove("copy-protect");
-      return;
-    }
-
     body.classList.add("copy-protect");
 
     const blockEvent = (e: Event) => {
@@ -68,7 +58,7 @@ export default function CopyGuard() {
       document.removeEventListener("cut", onCopy);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }
