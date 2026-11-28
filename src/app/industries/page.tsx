@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import HeroVisual from "@/components/HeroVisual";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -277,43 +278,47 @@ export default function IndustriesPage() {
         <div className="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-sage/30 blur-[140px]" />
 
         <div className="container-grid relative">
-          <Reveal>
-            <p className="eyebrow !text-cream/50">Industries</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.1] text-cream md:text-6xl">
-              Built around{" "}
-              <span className="bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] bg-clip-text text-transparent">
-                how your sector operates.
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/70">
-              Every industry carries its own regulatory, operational and data
-              constraints. The {siteConfig.ceoTitle} evaluates yours before
-              recommending a single architecture decision.
-            </p>
-          </Reveal>
-          <Reveal delay={0.24}>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-dark active:scale-[0.97]"
-              >
-                Initiate a Project
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  &rarr;
+          <HeroVisual variant="industries" />
+
+          <div className="xl:max-w-[640px]">
+            <Reveal>
+              <p className="eyebrow !text-cream/50">Industries</p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.1] text-cream md:text-6xl">
+                Built around{" "}
+                <span className="bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] bg-clip-text text-transparent">
+                  how your sector operates.
                 </span>
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-medium text-cream transition-all hover:border-white/30 hover:bg-white/10"
-              >
-                Explore Selected Work
-              </Link>
-            </div>
-          </Reveal>
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-cream/70">
+                Every industry carries its own regulatory, operational and data
+                constraints. The {siteConfig.ceoTitle} evaluates yours before
+                recommending a single architecture decision.
+              </p>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_60px_-4px_rgba(96,165,250,1)] active:scale-[0.97]"
+                >
+                  Initiate a Project
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-medium text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-[#60A5FA]/70 hover:bg-white/10 hover:shadow-[0_0_44px_-6px_rgba(96,165,250,0.8)]"
+                >
+                  Explore Selected Work
+                </Link>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -332,13 +337,14 @@ export default function IndustriesPage() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry, index) => (
-              <Reveal key={industry.code} delay={(index % 3) * 0.06}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:border-terracotta/40 hover:shadow-[0_24px_50px_-16px_rgba(37,99,235,0.28)]">
+              <Reveal key={industry.code} delay={(index % 3) * 0.06} className="h-full">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-2 hover:border-[#60A5FA]/60 hover:shadow-[0_26px_60px_-16px_rgba(96,165,250,0.55)]">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-transparent via-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div className="flex items-start justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-limestone text-terracotta transition-colors duration-300 group-hover:bg-terracotta group-hover:text-white">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-limestone text-terracotta transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-white group-hover:shadow-[0_0_30px_2px_rgba(96,165,250,0.75)]">
                       {industry.icon}
                     </span>
-                    <span className="font-mono text-xs text-sage">
+                    <span className="font-mono text-xs text-sage transition-colors duration-300 group-hover:text-[#2563EB]">
                       {industry.code}
                     </span>
                   </div>
@@ -376,7 +382,7 @@ export default function IndustriesPage() {
                   </ul>
 
                   <div className="mt-6 border-t border-taupe pt-4">
-                    <span className="inline-block rounded-full bg-limestone px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-charcoal">
+                    <span className="inline-block rounded-full bg-limestone px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-charcoal transition-all duration-300 group-hover:bg-[#60A5FA]/15 group-hover:text-[#1D4ED8]">
                       Focus: {industry.focus}
                     </span>
                   </div>
@@ -407,8 +413,9 @@ export default function IndustriesPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {sectorControls.map((control, index) => (
-              <Reveal key={control.code} delay={(index % 2) * 0.08}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl transition-colors hover:border-white/25">
+              <Reveal key={control.code} delay={(index % 2) * 0.08} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#60A5FA]/60 hover:bg-white/10 hover:shadow-[0_24px_60px_-18px_rgba(96,165,250,0.6)]">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-linear-to-b from-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="font-mono text-xs text-[#60A5FA]">
                     {control.code}
                   </span>
@@ -438,8 +445,9 @@ export default function IndustriesPage() {
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {industryExamples.map((example, index) => (
-              <Reveal key={example.name} delay={index * 0.06}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.08)]">
+              <Reveal key={example.name} delay={index * 0.06} className="h-full">
+                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#60A5FA]/60 hover:shadow-[0_24px_55px_-16px_rgba(96,165,250,0.5)]">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-transparent via-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div>
                     <p className="font-mono text-xs uppercase tracking-wider text-sage">
                       {example.sector}
@@ -457,7 +465,7 @@ export default function IndustriesPage() {
                   <div className="mt-6 border-t border-taupe pt-4">
                     <Link
                       href="/work"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-terracotta transition-colors hover:text-terracotta-dark"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-terracotta transition-all duration-300 hover:translate-x-1 hover:text-terracotta-dark"
                     >
                       View in portfolio &rarr;
                     </Link>
@@ -469,8 +477,9 @@ export default function IndustriesPage() {
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {readinessChecks.map((check, index) => (
-              <Reveal key={check.title} delay={index * 0.06}>
-                <div className="h-full rounded-2xl border border-taupe bg-limestone/60 p-7">
+              <Reveal key={check.title} delay={index * 0.06} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-taupe bg-limestone/60 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#60A5FA]/60 hover:bg-white hover:shadow-[0_24px_55px_-16px_rgba(96,165,250,0.5)]">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-linear-to-b from-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <h3 className="text-lg font-semibold text-charcoal">
                     {check.title}
                   </h3>
@@ -491,7 +500,7 @@ export default function IndustriesPage() {
         <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-sage/30 blur-[140px]" />
 
         <div className="container-grid relative">
-          <div className="flex flex-col gap-8 rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl md:flex-row md:items-center md:justify-between md:p-12">
+          <div className="flex flex-col gap-8 rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition-all duration-500 hover:border-[#60A5FA]/50 hover:shadow-[0_30px_80px_-20px_rgba(96,165,250,0.5)] md:flex-row md:items-center md:justify-between md:p-12">
             <div className="max-w-xl">
               <h2 className="text-3xl font-semibold leading-tight text-cream md:text-4xl">
                 Operating in a specialized sector?
@@ -504,13 +513,13 @@ export default function IndustriesPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/process"
-                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-4 text-sm font-medium text-cream transition-all hover:border-white/30 hover:bg-white/10"
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-4 text-sm font-medium text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-[#60A5FA]/70 hover:bg-white/10 hover:shadow-[0_0_44px_-6px_rgba(96,165,250,0.8)]"
               >
                 See Our Process
               </Link>
               <Link
                 href="/contact"
-                className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-dark active:scale-[0.97]"
+                className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_60px_-4px_rgba(96,165,250,1)] active:scale-[0.97]"
               >
                 Start a conversation
                 <span className="transition-transform duration-300 group-hover:translate-x-1">

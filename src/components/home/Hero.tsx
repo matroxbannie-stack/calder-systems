@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import HeroVisual from "@/components/HeroVisual";
 import { siteConfig } from "@/config/site";
 
 const standards = [
@@ -30,89 +31,93 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-midnight to-transparent" />
 
       <div className="container-grid relative z-10 pb-20 pt-20 md:pb-28 md:pt-32">
-        <div className="grid items-center gap-16 lg:grid-cols-12">
-          {/* Left: text */}
-          <div className="lg:col-span-7">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-white/5 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-cream/80 backdrop-blur">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
-                </span>
-                {siteConfig.ceoTitle} led engineering
-              </span>
-            </Reveal>
+        <div className="relative">
+          <HeroVisual variant="home" />
 
-            <Reveal delay={0.08}>
-              <h1 className="mt-8 text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl">
-                Software your business can{" "}
-                <span className="bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] bg-clip-text text-transparent">
-                  depend on.
-                </span>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/75 md:text-xl">
-                We design and build web platforms, APIs and data systems, with
-                one accountable leader from the first call to production.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href="/contact"
-                  className="group relative inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_56px_-6px_rgba(37,99,235,1)]"
-                >
-                  Discuss Your Project
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    &rarr;
+          <div className="grid items-center gap-16 lg:grid-cols-12">
+            {/* Left: text */}
+            <div className="lg:col-span-7 xl:max-w-[640px]">
+              <Reveal>
+                <span className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-white/5 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-cream/80 backdrop-blur">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
                   </span>
-                </Link>
-                <Link
-                  href="/work"
-                  className="inline-flex items-center rounded-full border border-cream/25 bg-white/5 px-8 py-4 font-semibold text-cream backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-cream/50 hover:bg-white/10"
+                  {siteConfig.ceoTitle} led engineering
+                </span>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <h1 className="mt-8 text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl">
+                  Software your business can{" "}
+                  <span className="bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] bg-clip-text text-transparent">
+                    depend on.
+                  </span>
+                </h1>
+              </Reveal>
+
+              <Reveal delay={0.16}>
+                <p className="mt-8 max-w-xl text-lg leading-relaxed text-cream/75 md:text-xl">
+                  We design and build web platforms, APIs and data systems, with
+                  one accountable leader from the first call to production.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.24}>
+                <div className="mt-10 flex flex-wrap gap-4">
+                  <Link
+                    href="/contact"
+                    className="group relative inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 font-semibold text-white shadow-[0_0_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_56px_-6px_rgba(37,99,235,1)]"
+                  >
+                    Discuss Your Project
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">
+                      &rarr;
+                    </span>
+                  </Link>
+                  <Link
+                    href="/work"
+                    className="inline-flex items-center rounded-full border border-cream/25 bg-white/5 px-8 py-4 font-semibold text-cream backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-cream/50 hover:bg-white/10"
+                  >
+                    View Our Work
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Right: 3D glass terminal (hidden on xl, where HeroVisual is shown) */}
+            <Reveal delay={0.3} className="lg:col-span-5 xl:hidden">
+              <div className="perspective">
+                <div
+                  className="animate-float"
+                  style={{ transformStyle: "preserve-3d" }}
                 >
-                  View Our Work
-                </Link>
+                  <div
+                    className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_30px_80px_-20px_rgba(37,99,235,0.55)] backdrop-blur-xl transition-transform duration-500 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
+                    style={{ transform: "rotateY(-10deg) rotateX(5deg)" }}
+                  >
+                    <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+                      <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+                      <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+                      <span className="h-3 w-3 rounded-full bg-[#28C840]" />
+                      <span className="ml-3 font-mono text-xs text-cream/50">
+                        project.ts
+                      </span>
+                    </div>
+                    <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7">
+                      {codeLines.map((line) => (
+                        <div key={line.n} className="flex gap-4">
+                          <span className="select-none text-cream/25">
+                            {line.n}
+                          </span>
+                          <code className={line.color}>{line.text || " "}</code>
+                        </div>
+                      ))}
+                    </pre>
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
-
-          {/* Right: 3D glass terminal */}
-          <Reveal delay={0.3} className="lg:col-span-5">
-            <div className="perspective">
-              <div
-                className="animate-float"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                <div
-                  className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_30px_80px_-20px_rgba(37,99,235,0.55)] backdrop-blur-xl transition-transform duration-500 hover:[transform:rotateY(0deg)_rotateX(0deg)]"
-                  style={{ transform: "rotateY(-10deg) rotateX(5deg)" }}
-                >
-                  <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-                    <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                    <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                    <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-                    <span className="ml-3 font-mono text-xs text-cream/50">
-                      project.ts
-                    </span>
-                  </div>
-                  <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7">
-                    {codeLines.map((line) => (
-                      <div key={line.n} className="flex gap-4">
-                        <span className="select-none text-cream/25">
-                          {line.n}
-                        </span>
-                        <code className={line.color}>{line.text || " "}</code>
-                      </div>
-                    ))}
-                  </pre>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
 
         {/* Stats */}

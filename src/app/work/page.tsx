@@ -7,6 +7,7 @@ import {
 } from "@/lib/validations/case-study";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import HeroVisual from "@/components/HeroVisual";
 import WorkFilter, { type WorkItem } from "@/components/work/WorkFilter";
 import Blueprints from "@/components/work/Blueprints";
 
@@ -111,7 +112,10 @@ const FAQS = [
 ];
 
 const CARD =
-  "h-full rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-terracotta";
+  "group relative h-full overflow-hidden rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-2 hover:border-[#60A5FA]/60 hover:shadow-[0_26px_60px_-16px_rgba(96,165,250,0.55)]";
+
+const TOP_LINE =
+  "pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-transparent via-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100";
 
 function Intro({
   eyebrow,
@@ -171,13 +175,17 @@ export default async function WorkPage() {
         <div className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-terracotta/30 blur-[140px]" />
         <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-sage/30 blur-[140px]" />
         <div className="container-grid relative">
-          <SectionHeading
-            as="h1"
-            tone="dark"
-            eyebrow="Work"
-            title="Systems designed with care."
-            description="Case studies and concept projects across product, platform and automation work, with direct CEO involvement."
-          />
+          <HeroVisual variant="work" />
+
+          <div className="xl:flex xl:min-h-[440px] xl:max-w-[640px] xl:items-center">
+            <SectionHeading
+              as="h1"
+              tone="dark"
+              eyebrow="Work"
+              title="Systems designed with care."
+              description="Case studies and concept projects across product, platform and automation work, with direct CEO involvement."
+            />
+          </div>
         </div>
       </section>
 
@@ -211,10 +219,15 @@ export default async function WorkPage() {
             text="Working software is the goal. These are the foundations that keep it dependable after launch."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {DELIVERABLES.map((item) => (
-              <Reveal key={item.title} className="h-full">
+            {DELIVERABLES.map((item, index) => (
+              <Reveal
+                key={item.title}
+                delay={(index % 3) * 0.06}
+                className="h-full"
+              >
                 <div className={CARD}>
-                  <div className="h-1 w-10 rounded-full bg-linear-to-r from-[#2563EB] to-[#2DD4BF]" />
+                  <div className={TOP_LINE} />
+                  <div className="h-1 w-10 rounded-full bg-linear-to-r from-[#2563EB] to-[#2DD4BF] transition-all duration-300 group-hover:w-20" />
                   <h3 className="mt-5 text-lg font-semibold text-charcoal">
                     {item.title}
                   </h3>
@@ -236,10 +249,11 @@ export default async function WorkPage() {
             text="A clear sequence with visible progress and decisions recorded along the way."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {STAGES.map((stage) => (
-              <Reveal key={stage.step} className="h-full">
+            {STAGES.map((stage, index) => (
+              <Reveal key={stage.step} delay={index * 0.06} className="h-full">
                 <div className={CARD}>
-                  <p className="font-mono text-3xl font-semibold text-terracotta">
+                  <div className={TOP_LINE} />
+                  <p className="font-mono text-3xl font-semibold text-terracotta transition-all duration-300 group-hover:text-[#2563EB]">
                     {stage.step}
                   </p>
                   <h3 className="mt-5 text-lg font-semibold text-charcoal">
@@ -254,7 +268,7 @@ export default async function WorkPage() {
           </div>
           <Link
             href="/process"
-            className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-terracotta hover:underline"
+            className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-terracotta transition-all duration-300 hover:translate-x-1 hover:text-terracotta-dark"
           >
             See the full process <span>&rarr;</span>
           </Link>
@@ -271,9 +285,10 @@ export default async function WorkPage() {
             description="Consistent practices that protect quality, whatever the size of the project."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {STANDARDS.map((item) => (
-              <Reveal key={item.title} className="h-full">
-                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur">
+            {STANDARDS.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-[#60A5FA]/60 hover:bg-white/10 hover:shadow-[0_24px_60px_-18px_rgba(96,165,250,0.6)]">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-linear-to-b from-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <h3 className="text-lg font-semibold text-cream">
                     {item.title}
                   </h3>
@@ -288,6 +303,18 @@ export default async function WorkPage() {
       </section>
 
       <section className="border-b border-taupe bg-alabaster py-16 lg:py-24">
+        <style>{`
+          @keyframes workFaqIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          details[open] .work-faq-answer {
+            animation: workFaqIn 0.4s ease both;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            details[open] .work-faq-answer { animation: none; }
+          }
+        `}</style>
         <div className="container-grid">
           <Intro
             eyebrow="FAQ"
@@ -295,21 +322,24 @@ export default async function WorkPage() {
             text="Short answers to what clients usually want to know first."
           />
           <div className="mt-12 max-w-3xl space-y-4">
-            {FAQS.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-2xl border border-taupe bg-white p-6"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-charcoal">
-                  {faq.q}
-                  <span className="text-xl text-terracotta transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  {faq.a}
-                </p>
-              </details>
+            {FAQS.map((faq, index) => (
+              <Reveal key={faq.q} delay={index * 0.06}>
+                <details className="group relative overflow-hidden rounded-2xl border border-taupe bg-white shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#60A5FA]/60 hover:shadow-[0_20px_45px_-16px_rgba(96,165,250,0.45)] open:border-[#60A5FA]/60">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-linear-to-b from-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-open:opacity-100" />
+                  <summary className="flex cursor-pointer list-none items-center gap-4 p-6 text-base font-semibold text-charcoal">
+                    <span className="font-mono text-sm text-terracotta">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex-1">{faq.q}</span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-taupe text-xl leading-none text-terracotta transition-all duration-300 group-hover:border-[#60A5FA] group-open:rotate-45 group-open:border-[#60A5FA] group-open:bg-[#60A5FA]/10">
+                      +
+                    </span>
+                  </summary>
+                  <p className="work-faq-answer px-6 pb-6 pl-[4.25rem] text-sm leading-relaxed text-muted">
+                    {faq.a}
+                  </p>
+                </details>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -333,7 +363,7 @@ export default async function WorkPage() {
           <Reveal>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-dark active:scale-[0.97]"
+              className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_60px_-4px_rgba(96,165,250,1)] active:scale-[0.97]"
             >
               Discuss your project
               <span className="transition-transform duration-300 group-hover:translate-x-1">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import HeroVisual from "@/components/HeroVisual";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
@@ -214,135 +215,215 @@ const faqs = [
   },
 ];
 
+const cardGlow =
+  "group relative overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#60A5FA]/60 hover:shadow-[0_24px_55px_-16px_rgba(96,165,250,0.5)]";
+
+const iconGlow =
+  "transition-all duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-terracotta group-hover:text-white group-hover:shadow-[0_0_30px_2px_rgba(96,165,250,0.75)]";
+
+function TopLine() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-transparent via-[#60A5FA] to-[#2DD4BF] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+    />
+  );
+}
+
+function Icon({ children, size = 26 }: { children: ReactNode; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function Check() {
+  return (
+    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage/20 text-sage">
+      <svg
+        aria-hidden="true"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    </span>
+  );
+}
+
 export default function ProcessPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-pine bg-linear-to-b from-midnight via-[#0A1530] to-midnight py-20 lg:py-28">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-pine bg-linear-to-b from-midnight via-[#0A1530] to-midnight py-24 lg:py-36">
         <div className="bg-grid-dark pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-terracotta/30 blur-[140px]" />
         <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-sage/30 blur-[140px]" />
         <div className="container-grid relative">
-          <SectionHeading
-            as="h1"
-            tone="dark"
-            eyebrow="Process"
-            title="A clear path from first call to launch."
-            description="Five stages, each with defined outputs. You always know what happens next and who is accountable for it."
-          />
+          <HeroVisual variant="process" />
+          <div className="xl:max-w-[640px]">
+            <SectionHeading
+              as="h1"
+              tone="dark"
+              eyebrow="Process"
+              title="A clear path from first call to launch."
+              description="Five stages, each with defined outputs. You always know what happens next and who is accountable for it."
+            />
+          </div>
         </div>
       </section>
 
+      {/* Roadmap strip */}
+      <nav
+        aria-label="Process stages"
+        className="border-b border-taupe bg-white py-8"
+      >
+        <ol className="container-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {steps.map((step) => (
+            <li key={step.code}>
+              <a
+                href={`#stage-${step.code}`}
+                className={`${cardGlow} flex h-full items-center gap-4 rounded-2xl border border-taupe bg-white p-4`}
+              >
+                <TopLine />
+                <span
+                  className={`${iconGlow} flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-limestone text-terracotta`}
+                >
+                  <Icon size={22}>{step.icon}</Icon>
+                </span>
+                <span>
+                  <span className="block font-mono text-[11px] text-muted">
+                    {step.code}
+                  </span>
+                  <span className="block text-sm font-semibold leading-snug text-charcoal">
+                    {step.title}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {/* Stages */}
       <section className="relative overflow-hidden border-b border-taupe bg-alabaster py-16 lg:py-24">
         <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
-        <div className="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-terracotta/15 blur-[140px]" />
-        <div className="pointer-events-none absolute -right-24 bottom-20 h-80 w-80 rounded-full bg-sage/15 blur-[140px]" />
 
         <div className="container-grid relative">
-          <ol className="relative space-y-6">
-            <div
-              aria-hidden="true"
-              className="absolute bottom-6 left-[1.65rem] top-6 hidden w-px bg-linear-to-b from-terracotta/60 via-sage/40 to-transparent md:block"
-            />
+          <ol>
             {steps.map((step, index) => (
-              <li key={step.code} className="relative md:pl-20">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-8 hidden h-14 w-14 items-center justify-center rounded-full border border-taupe bg-white font-mono text-sm text-terracotta shadow-[0_8px_30px_-12px_rgba(37,99,235,0.35)] md:flex"
-                >
-                  {step.code}
-                </span>
+              <li
+                key={step.code}
+                id={`stage-${step.code}`}
+                className="scroll-mt-28"
+              >
                 <Reveal delay={index * 0.04}>
-                  <article className="group grid gap-8 rounded-2xl border border-taupe bg-white p-8 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-terracotta/30 hover:shadow-[0_24px_50px_-16px_rgba(37,99,235,0.25)] lg:grid-cols-12 lg:gap-12">
-                    <div className="lg:col-span-7">
-                      <div className="flex items-center gap-4">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-limestone text-terracotta transition-colors duration-300 group-hover:bg-terracotta group-hover:text-white">
-                          <svg
-                            width="26"
-                            height="26"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            {step.icon}
-                          </svg>
+                  <article
+                    className={`${cardGlow} grid rounded-3xl border border-taupe bg-white shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] lg:grid-cols-12`}
+                  >
+                    <TopLine />
+                    <div className="p-7 md:p-10 lg:col-span-8">
+                      <div className="flex items-center justify-between gap-4">
+                        <span
+                          className={`${iconGlow} flex h-14 w-14 items-center justify-center rounded-2xl bg-limestone text-terracotta`}
+                        >
+                          <Icon>{step.icon}</Icon>
                         </span>
-                        <span className="font-mono text-xs text-sage md:hidden">
+                        <span
+                          aria-hidden="true"
+                          className="bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] bg-clip-text font-mono text-5xl font-semibold text-transparent md:text-6xl"
+                        >
                           {step.code}
                         </span>
                       </div>
-                      <h2 className="mt-6 text-2xl font-semibold text-charcoal">
+
+                      <h2 className="mt-6 text-2xl font-semibold text-charcoal md:text-3xl">
                         {step.title}
                       </h2>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
                         {step.description}
                       </p>
 
-                      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-xl border border-taupe bg-limestone p-4">
+                      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                        <div className="rounded-2xl border border-taupe bg-limestone p-5">
                           <p className="font-mono text-[11px] uppercase tracking-widest text-terracotta">
                             Our role
                           </p>
-                          <p className="mt-2 text-sm leading-relaxed text-charcoal">
+                          <p className="mt-3 text-sm leading-relaxed text-charcoal">
                             {step.ourRole}
                           </p>
                         </div>
-                        <div className="rounded-xl border border-taupe bg-limestone p-4">
+                        <div className="rounded-2xl border border-taupe bg-limestone p-5">
                           <p className="font-mono text-[11px] uppercase tracking-widest text-sage">
                             Your role
                           </p>
-                          <p className="mt-2 text-sm leading-relaxed text-charcoal">
+                          <p className="mt-3 text-sm leading-relaxed text-charcoal">
                             {step.yourRole}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="lg:col-span-5">
-                      <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                        You receive
-                      </p>
-                      <ul className="mt-4 space-y-3">
-                        {step.outputs.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-3 text-sm leading-relaxed text-charcoal"
-                          >
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage/15 text-sage">
-                              <svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <path d="M5 12.5l4.5 4.5L19 7.5" />
-                              </svg>
-                            </span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="relative overflow-hidden bg-midnight p-7 md:p-10 lg:col-span-4">
+                      <div className="bg-grid-dark pointer-events-none absolute inset-0" />
+                      <div className="relative">
+                        <p className="font-mono text-[11px] uppercase tracking-widest text-cream/60">
+                          You receive
+                        </p>
+                        <ul className="mt-6 space-y-4">
+                          {step.outputs.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-3 border-b border-white/10 pb-4 text-sm leading-relaxed text-cream/90 last:border-b-0 last:pb-0"
+                            >
+                              <Check />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </article>
                 </Reveal>
+
+                {index < steps.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto h-10 w-px bg-linear-to-b from-[#60A5FA] to-[#2DD4BF]"
+                  />
+                )}
               </li>
             ))}
           </ol>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
             {principles.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-2xl border border-taupe bg-limestone p-6">
-                  <p className="text-base font-semibold text-charcoal">
+              <Reveal key={item.title} delay={index * 0.06} className="h-full">
+                <div
+                  className={`${cardGlow} h-full rounded-2xl border border-taupe bg-white p-7`}
+                >
+                  <TopLine />
+                  <p className="text-lg font-semibold text-charcoal">
                     {item.title}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     {item.text}
                   </p>
                 </div>
@@ -352,6 +433,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      {/* Communication */}
       <section className="border-b border-taupe bg-white py-16 lg:py-24">
         <div className="container-grid">
           <Reveal className="max-w-2xl">
@@ -369,8 +451,11 @@ export default function ProcessPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {communication.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.05} className="h-full">
-                <div className="h-full rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-terracotta">
-                  <div className="h-1 w-10 rounded-full bg-linear-to-r from-[#2563EB] to-[#2DD4BF]" />
+                <div
+                  className={`${cardGlow} h-full rounded-2xl border border-taupe bg-white p-7 shadow-[0_8px_30px_-12px_rgba(8,16,31,0.12)]`}
+                >
+                  <TopLine />
+                  <div className="h-1 w-10 rounded-full bg-linear-to-r from-[#60A5FA] to-[#2DD4BF] transition-all duration-300 group-hover:w-20" />
                   <h3 className="mt-5 text-lg font-semibold text-charcoal">
                     {item.title}
                   </h3>
@@ -384,6 +469,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      {/* Engagement models */}
       <section className="relative overflow-hidden border-b border-pine bg-linear-to-b from-midnight via-[#0A1530] to-midnight py-16 lg:py-24">
         <div className="bg-grid-dark pointer-events-none absolute inset-0" />
         <div className="container-grid relative">
@@ -396,33 +482,23 @@ export default function ProcessPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {models.map((model, index) => (
               <Reveal key={model.title} delay={index * 0.06} className="h-full">
-                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur">
+                <div
+                  className={`${cardGlow} h-full rounded-3xl border border-white/10 bg-white/5 p-8`}
+                >
+                  <TopLine />
                   <h3 className="text-xl font-semibold text-cream">
                     {model.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-cream/70">
                     {model.text}
                   </p>
-                  <ul className="mt-6 space-y-3">
+                  <ul className="mt-6 space-y-3 border-t border-white/10 pt-6">
                     {model.points.map((point) => (
                       <li
                         key={point}
                         className="flex items-start gap-3 text-sm leading-relaxed text-cream/90"
                       >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage/20 text-sage">
-                          <svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M5 12.5l4.5 4.5L19 7.5" />
-                          </svg>
-                        </span>
+                        <Check />
                         {point}
                       </li>
                     ))}
@@ -434,9 +510,10 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      {/* FAQ */}
       <section className="border-b border-taupe bg-alabaster py-16 lg:py-24">
-        <div className="container-grid">
-          <Reveal className="max-w-2xl">
+        <div className="container-grid grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">
               FAQ
             </p>
@@ -447,15 +524,15 @@ export default function ProcessPage() {
               Short answers to what clients usually ask before starting.
             </p>
           </Reveal>
-          <div className="mt-12 max-w-3xl space-y-4">
+          <div className="space-y-4 lg:col-span-8">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-taupe bg-white p-6"
+                className="group rounded-2xl border border-taupe bg-white p-6 transition-all duration-300 hover:border-[#60A5FA]/60 hover:shadow-[0_24px_55px_-16px_rgba(96,165,250,0.5)]"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-charcoal">
                   {faq.q}
-                  <span className="text-xl text-terracotta transition-transform group-open:rotate-45">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-limestone text-xl text-terracotta transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -468,6 +545,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
+      {/* CTA */}
       <section className="relative overflow-hidden bg-linear-to-b from-midnight via-[#0A1530] to-midnight py-20">
         <div className="bg-grid-dark pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-terracotta/30 blur-[140px]" />
@@ -489,7 +567,7 @@ export default function ProcessPage() {
           <Reveal>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-dark active:scale-[0.97]"
+              className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-8 py-4 text-sm font-medium text-white shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_60px_-4px_rgba(96,165,250,1)] active:scale-[0.97]"
             >
               Discuss your project
               <span className="transition-transform duration-300 group-hover:translate-x-1">
