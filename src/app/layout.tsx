@@ -39,13 +39,18 @@ export const viewport: Viewport = {
   themeColor: "#F7F9FC",
 };
 
+const themeInitScript = `(function(){try{if(localStorage.getItem("calder-theme")==="night"){document.documentElement.classList.add("night");}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
         <CopyGuard />
         <Navbar />

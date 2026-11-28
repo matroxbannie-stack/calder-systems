@@ -13,6 +13,15 @@
   --color-sage: #0e9f8e;
   --color-taupe: #dde3ee;
 
+  /* Theme-aware: only these specific uses change in night mode */
+  --background-color-alabaster: var(--c-alabaster);
+  --background-color-limestone: var(--c-limestone);
+  --text-color-charcoal: var(--c-charcoal);
+  --text-color-muted: var(--c-muted);
+  --text-color-terracotta: var(--c-accent-text);
+  --border-color-taupe: var(--c-taupe);
+  --border-color-slate-200: var(--c-slate-line);
+
   --font-serif: var(--font-inter), Arial, Helvetica, sans-serif;
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
   --font-mono: var(--font-jetbrains), "Courier New", monospace;
@@ -20,6 +29,57 @@
 
 :root {
   color-scheme: light;
+  --c-alabaster: #f7f9fc;
+  --c-limestone: #edf1f8;
+  --c-charcoal: #0b1426;
+  --c-muted: #5a6478;
+  --c-accent-text: #2563eb;
+  --c-taupe: #dde3ee;
+  --c-slate-line: #e2e8f0;
+}
+
+html.night {
+  color-scheme: dark;
+  --c-alabaster: #0a1326;
+  --c-limestone: #17284a;
+  --c-charcoal: #eef3fb;
+  --c-muted: #a3b2cb;
+  --c-accent-text: #60a5fa;
+  --c-taupe: #253859;
+  --c-slate-line: #253859;
+
+  --color-slate-600: #a3b2cb;
+  --color-slate-700: #cbd5e6;
+  --color-blue-50: #17284a;
+  --color-blue-100: #1d335c;
+  --color-blue-700: #93c5fd;
+  --color-red-50: #3a1a24;
+  --color-red-700: #fca5a5;
+  --color-amber-50: #33270f;
+  --color-amber-800: #fcd34d;
+  --color-indigo-50: #1f2352;
+  --color-indigo-800: #c7d2fe;
+}
+
+@layer utilities {
+  html.night .bg-white {
+    background-color: #101d38;
+  }
+  html.night [class~="bg-white/80"] {
+    background-color: rgba(16, 29, 56, 0.85);
+  }
+  html.night [class~="bg-white/70"] {
+    background-color: rgba(16, 29, 56, 0.7);
+  }
+  html.night [class~="bg-[#F5F8FC]"] {
+    background-color: #0a1326;
+  }
+  html.night [class~="bg-[#F8FAFD]"] {
+    background-color: #0d1830;
+  }
+  html.night [class~="text-[#102039]"] {
+    color: #eef3fb;
+  }
 }
 
 html {
@@ -28,8 +88,8 @@ html {
 }
 
 body {
-  background: #f7f9fc;
-  color: #0b1426;
+  background: var(--c-alabaster);
+  color: var(--c-charcoal);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
@@ -79,10 +139,10 @@ h4 {
 .hairline {
   height: 1px;
   width: 100%;
-  background: #dde3ee;
+  background: var(--c-taupe);
 }
 
-/* ---------- Copy protection (public pages only) ---------- */
+/* ---------- Copy protection ---------- */
 
 .copy-protect,
 .copy-protect * {

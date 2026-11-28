@@ -7,10 +7,13 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { siteConfig } from "@/config/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const THEME_KEY = "calder-theme";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [night, setNight] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
   const { scrollYProgress } = useScroll();
@@ -19,6 +22,22 @@ export default function Navbar() {
     damping: 24,
     mass: 0.3,
   });
+
+  useEffect(() => {
+    setNight(document.documentElement.classList.contains("night"));
+    setMounted(true);
+  }, []);
+
+  function toggleTheme() {
+    const next = !night;
+    setNight(next);
+    document.documentElement.classList.toggle("night", next);
+    try {
+      localStorage.setItem(THEME_KEY, next ? "night" : "day");
+    } catch (e) {
+      // storage blocked: theme still changes for this visit
+    }
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -87,6 +106,47 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              mounted && night ? "Switch to day mode" : "Switch to night mode"
+            }
+            title={mounted && night ? "Day mode" : "Night mode"}
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-taupe bg-white/70 text-charcoal transition-colors hover:border-terracotta"
+          >
+            {mounted && night ? (
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
+
           <Link
             href="/contact"
             className="group hidden items-center gap-2 rounded-full bg-terracotta px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_32px_-8px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-dark hover:shadow-[0_0_44px_-6px_rgba(37,99,235,1)] sm:inline-flex"
