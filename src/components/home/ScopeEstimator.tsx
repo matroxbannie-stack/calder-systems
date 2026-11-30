@@ -118,7 +118,7 @@ export default function ScopeEstimator() {
       <div className="container-grid relative">
         <div className="col-span-full">
           <p className="eyebrow">Scope Estimator</p>
-          <h2 className="mt-4 max-w-2xl font-serif text-4xl text-midnight md:text-5xl">
+          <h2 className="mt-4 max-w-2xl font-serif text-4xl text-charcoal md:text-5xl">
             Get an early view of your timeline
           </h2>
           <p className="mt-4 max-w-xl text-muted">

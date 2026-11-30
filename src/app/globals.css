@@ -65,6 +65,9 @@ html.night {
   html.night .bg-white {
     background-color: #101d38;
   }
+  html.night [class~="hover:bg-white"]:hover {
+    background-color: #101d38;
+  }
   html.night [class~="bg-white/80"] {
     background-color: rgba(16, 29, 56, 0.85);
   }
